@@ -39,7 +39,7 @@ class SpareRequest < ApplicationRecord
   "power_supply" => "Power Supply",
   "side cof" => "Side COF",
   "main cof" => "Main COF",
-  "backlight" => "Backlight"
+  "backlight" => "Backlight",
   "pcb" => "pcb"
   }.freeze
 
