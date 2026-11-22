@@ -196,6 +196,7 @@ end.values
                 .order(Arel.sql("COUNT(*) DESC"))
                 .limit(5)
                 .count
+                .map { |panel_number, count| [panel_number, count] }
 
     # ============================================================
     # 14. TOP CUSTOMERS
