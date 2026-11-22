@@ -13,12 +13,11 @@ class SpareRequest < ApplicationRecord
 
   enum :status, {
     requested: "requested",
-    approved: "shipped",
+    approved: "approved",
     ordered: "ordered",
     on_way: "onway",
     received: "received",
-    rejected: "rejected",
-    cancelled: "cancelled"
+    shipped: "shipped"
   }, validate: true
 
   validates :requested_quantity,
@@ -41,6 +40,7 @@ class SpareRequest < ApplicationRecord
   "side cof" => "Side COF",
   "main cof" => "Main COF",
   "backlight" => "Backlight"
+  "pcb" => "pcb"
   }.freeze
 
   validates :spare_type,
