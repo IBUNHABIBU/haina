@@ -79,30 +79,51 @@ end
   end
 
   def update
-    respond_to do |format|
-      if @spare_request.update(spare_request_params)
-        format.html { redirect_to @spare_request, notice: "Spare request was successfully updated.", status: :see_other }
-        format.json { render :show, status: :ok, location: @spare_request }
-        format.turbo_stream do
-          render turbo_stream: turbo_stream.replace(
-            helpers.dom_id(@spare_request),
-            partial: "spare_requests/spare_request_row",
-            locals: { request: @spare_request }
-          )
-        end
-      else
-        format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @spare_request.errors, status: :unprocessable_entity }
-        format.turbo_stream do
-          render turbo_stream: turbo_stream.replace(
-            helpers.dom_id(@spare_request),
-            partial: "spare_requests/spare_request_row",
-            locals: { request: @spare_request }
-          )
-        end
+  respond_to do |format|
+    if @spare_request.update(spare_request_params)
+      # Load list kwa filter ya sasa (kama ipo)
+      scope = SpareRequest.includes(:activity, :spare, :requested_by).order(created_at: :desc)
+      scope = scope.where(status: params[:status_filter]) if params[:status_filter].present?
+      @spare_requests = scope
+
+      # KPI (zisasishwe pia)
+      @total_requests = scope.count
+      @activity_count = scope.where(request_type: :activity).count
+      @workshop_count = scope.where(request_type: :workshop).count
+      @stock_count    = scope.where(request_type: :stock_replenishment).count
+
+      format.html { redirect_to @spare_request, notice: "Spare request was successfully updated.", status: :see_other }
+      format.json { render :show, status: :ok, location: @spare_request }
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.replace(
+          "spare_requests_list",
+          partial: "spare_requests/list",
+          locals: { spare_requests: @spare_requests }
+        )
+      end
+    else
+      # Kwa failure, load tena list (bila mabadiliko)
+      scope = SpareRequest.includes(:activity, :spare, :requested_by).order(created_at: :desc)
+      scope = scope.where(status: params[:status_filter]) if params[:status_filter].present?
+      @spare_requests = scope
+
+      @total_requests = scope.count
+      @activity_count = scope.where(request_type: :activity).count
+      @workshop_count = scope.where(request_type: :workshop).count
+      @stock_count    = scope.where(request_type: :stock_replenishment).count
+
+      format.html { render :edit, status: :unprocessable_entity }
+      format.json { render json: @spare_request.errors, status: :unprocessable_entity }
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.replace(
+          "spare_requests_list",
+          partial: "spare_requests/list",
+          locals: { spare_requests: @spare_requests }
+        )
       end
     end
   end
+end
 
   def destroy
     @spare_request.destroy!

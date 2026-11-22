@@ -131,7 +131,7 @@
             <%= form_with model: request,
                 url: spare_request_path(request),
                 method: :patch,
-                data: { turbo_frame: "mobile_#{dom_id(request)}" },
+                data: { turbo: true },
                 class: "inline-block" do |f| %>
               <%= f.select :status,
                   SpareRequest.statuses.keys.map { |s| [s.humanize, s] },
