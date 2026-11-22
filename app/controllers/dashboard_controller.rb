@@ -186,6 +186,7 @@ end.values
                 .order(Arel.sql("COUNT(*) DESC"))
                 .limit(5)
                 .count
+                .map { |cof_number, count| [cof_number, count] }
 
                  # 13. TOP COF NUMBERS
     # ============================================================
