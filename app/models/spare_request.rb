@@ -80,6 +80,8 @@ class SpareRequest < ApplicationRecord
       activity.cof_number.presence
     when "side cof"
     activity.side_cof_number.presence
+    when "pcb"
+    activity.panel_number.presence
     when "power_supply", "backlight"
       nil
     end
@@ -87,7 +89,7 @@ end
 
 def required_activity_part_number
     return unless activity
-    return unless %w[motherboard tcon cof].include?(spare_type)
+    return unless %w[motherboard tcon cof pcb].include?(spare_type)
 
     if requested_part_number.blank?
       errors.add(
