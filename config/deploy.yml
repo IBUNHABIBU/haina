@@ -44,7 +44,7 @@ env:
   secret:
     # - RAILS_MASTER_KEY
     - POSTGRES_PASSWORD
-    - POSTGRES_USER
+    # - POSTGRES_USER
     - GOOGLE_API
     - PIXABAY
     - OPEN_WEATHER
@@ -94,6 +94,8 @@ builder:
 # Use a different ssh user than root
 ssh:
   user: deployer
+  keys:
+    - ~/.ssh/id_ed25519
 
 accessories:
   db:
