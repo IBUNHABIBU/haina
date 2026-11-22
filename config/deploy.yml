@@ -44,7 +44,7 @@ env:
   secret:
     # - RAILS_MASTER_KEY
     - POSTGRES_PASSWORD
-    # - POSTGRES_USER
+    - POSTGRES_USER
     - GOOGLE_API
     - PIXABAY
     - OPEN_WEATHER
@@ -72,13 +72,16 @@ volumes:
 # version inside the asset_path.
 asset_path: /rails/public/assets
 
+
 builder:
   arch: amd64
+  local: false
   remote: ssh://deployer@45.92.9.7
   cache:
     type: registry
     options: mode=max
     image: ibunhabibu/haina-build-cache
+
   #
   # # Pass arguments and secrets to the Docker build process
   # args:
