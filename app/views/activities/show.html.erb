@@ -660,16 +660,24 @@
 
     <div class="h-px w-full bg-amber-100"></div>
 
+
+    <div class="flex flex-wrap  items-center justify-between text-xs text-amber-700">
+    
+      <span>Used Main COF: <strong><%= @activity.main_cof_used %></strong></span>
+      <span>Used Side COF: <strong><%= @activity.side_cof_used %></strong></span>
+
+      <span>Expected: <strong><%= @activity.expected_cof_count %></strong></span>
+      <span>Actual Used: <strong><%= @activity.actual_cof_used_count %></strong></span>
+    </div>
+
+    
+    <div class="h-px w-full bg-amber-100"></div>
+
     <div class="flex items-center justify-between text-sm">
-      <dt class="text-amber-800">Thamani Iliyopotea</dt>
+      <dt class="text-amber-800">Thamani Iliyopotea ya cof zilizoharibika</dt>
       <dd class="font-bold tabular-nums text-amber-900">
         <%= number_to_currency(@activity.cof_wastage_value, unit: "TSh ", precision: 0) %>
       </dd>
-    </div>
-
-    <div class="flex items-center justify-between text-xs text-amber-700">
-      <span>Expected: <%= @activity.expected_cof_count %></span>
-      <span>Actual Used: <%= @activity.actual_cof_used_count %></span>
     </div>
 
   </div>
