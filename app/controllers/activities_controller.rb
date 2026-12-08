@@ -44,18 +44,22 @@ class ActivitiesController < ApplicationController
   end
 
   def create
-      @activity = current_user.activities.build(activity_params)
+    @activity = current_user.activities.build(activity_params)
 
-      Activity.transaction do
-        @activity.save!
-        replace_spares!
-        @activity.recalculate_gross_profit!
-      end
+    Activity.transaction do
+      @activity.save!
+      replace_spares!
+      @activity.recalculate_gross_profit!
+    end
 
-      redirect_to @activity, notice: "Repair activity was successfully created."
-      rescue ActiveRecord::RecordInvalid
-        load_form_options
-        render :new, status: :unprocessable_entity
+    redirect_to @activity, notice: "Repair activity was successfully created."
+
+  rescue ActiveRecord::RecordInvalid => e
+    Rails.logger.error("Activity validation failed: #{e.message}")
+    Rails.logger.error(@activity.errors.full_messages.inspect)
+
+    load_form_options
+    render :new, status: :unprocessable_entity
   end
 
   def update
@@ -107,7 +111,7 @@ class ActivitiesController < ApplicationController
       :customer_id, :tv_brand_id, :tv_size_id, :tatizo_id, :phone, :model_no,
       :date_in, :date_out, :price, :labour_charge, :status, :remarks,
       :pattern_image, :model_image, :board_number, :tcon_number, :cof_number,
-      :panel_number, :image_before, :image_after, :model_image, :board_image,
+      :panel_number, :image_before, :image_after, :board_image,
       :tcon_image, :cof_image, :panel_image, :starting_price, :number_of_cof,
       :number_of_side_cof, :side_cof_number, :kabla, :baada, :irreparable_reason
     )
