@@ -44,6 +44,19 @@ class ActivitiesController < ApplicationController
   end
 
   def create
+    Rails.logger.info "========== ACTIVITY UPLOAD DEBUG =========="
+Rails.logger.info "CONTENT_TYPE: #{request.content_type}"
+Rails.logger.info "CONTENT_LENGTH: #{request.content_length}"
+
+activity_params.each do |key, value|
+  if value.is_a?(ActionDispatch::Http::UploadedFile)
+    Rails.logger.info(
+      "UPLOAD #{key}: #{value.original_filename}, #{value.size} bytes"
+    )
+  end
+end
+
+Rails.logger.info "========== END UPLOAD DEBUG =========="
     @activity = current_user.activities.build(activity_params)
 
     Activity.transaction do
