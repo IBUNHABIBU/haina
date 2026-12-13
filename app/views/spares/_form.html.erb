@@ -86,7 +86,7 @@
         <%= form.label :unit_cost, "Unit cost (TSh)", class: "label" %>
         <div class="relative">
           <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm font-medium text-slate-400">TSh</span>
-          <%= form.number_field :unit_cost, step: 0.01, min: 0, class: "field pl-12", placeholder: "0" %>
+          <%= form.number_field :unit_cost, step: 100, min: 0, class: "field pl-12", placeholder: "0" %>
         </div>
       </div>
 
@@ -94,7 +94,7 @@
         <%= form.label :selling_price, "Selling price (TSh)", class: "label" %>
         <div class="relative">
           <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm font-medium text-slate-400">TSh</span>
-          <%= form.number_field :selling_price, step: 0.01, min: 0, class: "field pl-12", placeholder: "0" %>
+          <%= form.number_field :selling_price, step: 100, min: 0, class: "field pl-12", placeholder: "0" %>
         </div>
       </div>
     </div>
